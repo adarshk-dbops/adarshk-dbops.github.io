@@ -1,0 +1,9 @@
+{
+  "slug": "oracle-autonomous-database-19c",
+  "title": "Provisioning Oracle Autonomous Database 19c with Terraform and GitHub Actions",
+  "date": "2026-11-30",
+  "author": "Adarsh Kumar",
+  "description": "A practical walkthrough of modular Terraform, protected GitHub Actions, private remote state, and policy checks for an OCI Always Free database.",
+  "tags": ["Terraform", "GitHub Actions", "Oracle Cloud", "Infrastructure as Code"],
+  "repository": "https://github.com/adarshk-dbops/oci-adb19c-always-free"
+}

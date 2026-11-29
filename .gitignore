@@ -1,0 +1,11 @@
+_site/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.tfstate*
+*.tfplan
