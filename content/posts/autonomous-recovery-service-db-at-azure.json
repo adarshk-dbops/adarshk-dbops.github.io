@@ -1,0 +1,12 @@
+{
+  "slug": "autonomous-recovery-service-db-at-azure",
+  "title": "Autonomous Recovery Service on Oracle DB@Azure",
+  "date": "2026-12-02",
+  "author": "Adarsh Kumar",
+  "description": "A practical guide to Oracle Autonomous Recovery Service, with a DB@Azure architecture, anonymized console examples, network prerequisites, backup subnet sizing and storage estimation.",
+  "tags": ["Oracle Database", "DB@Azure", "Multicloud", "Backup and Recovery"],
+  "repository": "https://github.com/adarshk-dbops/adarshk-dbops.github.io",
+  "article_type": "Architecture and operations",
+  "resource_url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure/azubu-backup-prerequisites.html",
+  "resource_label": "Oracle DB@Azure prerequisites"
+}
