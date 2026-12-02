@@ -468,6 +468,19 @@ button {
 .article-content p {
   margin:0 0 20px
 }
+.article-content p>img {
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:24px auto 8px;
+  border:1px solid var(--line);
+  border-radius:6px
+}
+.article-content p:has(>em:only-child) {
+  font-size:12px;
+  line-height:1.65;
+  color:var(--muted)
+}
 .article-content strong {
   font-weight:650
 }

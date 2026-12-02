@@ -2,6 +2,7 @@
 import re
 import sys
 import unittest
+import struct
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -73,8 +74,32 @@ class PublicationTests(unittest.TestCase):
         for file in self.root.rglob('*'):
             if not file.is_file(): continue
             self.assertNotIn(file.suffix, ['.pem', '.key', '.tfstate', '.tfplan', '.py', '.md'])
+            if file.suffix == '.png':
+                data = file.read_bytes()
+                self.assertTrue(data.startswith(b'\x89PNG\r\n\x1a\n'))
+                offset = 8
+                while offset < len(data):
+                    size = struct.unpack('>I', data[offset:offset + 4])[0]
+                    kind = data[offset + 4:offset + 8]
+                    self.assertNotIn(kind, [b'tEXt', b'zTXt', b'iTXt', b'eXIf'], f'Unexpected image metadata in {file}')
+                    offset += 12 + size
+                continue
             text = file.read_text(encoding='utf-8')
             self.assertNotRegex(text, r'ocid1\.[a-z]+\.|BEGIN (RSA )?PRIVATE KEY|(?:\d{1,3}\.){3}\d{1,3}|C:\\Users\\')
+            self.assertNotRegex(text, r'(?i)LSEG|52615|075b6f38|scott\.cresswell|CAM-260218')
+
+    def test_recovery_article_is_discoverable_and_has_reviewed_figures(self):
+        route = '/posts/autonomous-recovery-service-db-at-azure/'
+        article = self.root / route.lstrip('/') / 'index.html'
+        self.assertTrue(article.is_file())
+        for file in ['index.html', 'feed.xml', 'sitemap.xml']:
+            self.assertIn(route, (self.root / file).read_text(encoding='utf-8'))
+        page = self.pages[article]
+        self.assertEqual(len(page.images), 8)
+        text = article.read_text(encoding='utf-8')
+        self.assertNotIn('The project repository includes the Terraform modules', text)
+        for image in page.images:
+            self.assertTrue(image['src'].startswith('/assets/recovery-service/'))
 
     def test_feed_sitemap_and_svg_are_valid_xml(self):
         for file in [self.root / 'feed.xml', self.root / 'sitemap.xml', *list((self.root / 'assets').glob('*.svg'))]:
