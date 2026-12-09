@@ -1,0 +1,14 @@
+{
+  "slug": "amazon-efs-exadb-d",
+  "title": "When Amazon EFS stalls your Data Pump jobs on Oracle Database@AWS",
+  "date": "2026-12-08",
+  "author": "Adarsh Kumar",
+  "description": "When EFS-backed jobs stall after cutover, check which NFS client Oracle is using. Follow the diagnosis and verify the fix across RAC.",
+  "tags": ["Oracle Database", "DB@AWS", "Amazon EFS", "Oracle RAC"],
+  "repository": "https://github.com/adarshk-dbops/adarshk-dbops.github.io",
+  "article_type": "Database troubleshooting",
+  "resource_url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws-exadata-awstr/awstr-tr-oracle-exadata-database-service-dedicated-infrastructure.html",
+  "resource_label": "Oracle’s EFS troubleshooting guide",
+  "resource_heading": "Review the ExaDB-D EFS procedure",
+  "resource_description": "Check Oracle’s prerequisites, corrective actions, and validation steps before changing a database home."
+}
