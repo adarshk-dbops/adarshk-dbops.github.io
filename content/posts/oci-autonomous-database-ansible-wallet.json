@@ -1,0 +1,19 @@
+{
+  "slug": "oci-autonomous-database-ansible-wallet",
+  "title": "Provision an Always Free Oracle Autonomous Database and deploy its wallet with Ansible",
+  "author": "Adarsh Kumar",
+  "description": "Use OCI instance principals and Vault to provision an Always Free database, stage its wallet over private SSH, and verify the connection from the application server.",
+  "tags": [
+    "Ansible",
+    "OCI",
+    "Autonomous Database",
+    "OCI Vault"
+  ],
+  "repository": "https://github.com/adarshk-dbops/ansible-projects",
+  "article_type": "Project walkthrough",
+  "resource_url": "https://github.com/adarshk-dbops/ansible-projects/tree/main/projects/oci-adb-always-free",
+  "resource_label": "Open the Ansible project",
+  "resource_heading": "Run the project in OCI",
+  "resource_description": "The project folder contains the playbook, architecture diagram, configuration examples, and step-by-step setup guide.",
+  "date": "2026-12-25"
+}
